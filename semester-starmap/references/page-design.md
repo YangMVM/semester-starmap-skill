@@ -83,6 +83,10 @@ Two places scroll sideways when their content does not fit: the countdowns insid
 
 The exam menu and the notes menu hang from their buttons. Where the button sits at the right end of its row (two-row layout) the menu opens leftwards, and at 720 px or narrower it hangs under the whole bar. Its height is limited to the window minus the bar, and it scrolls inside. When adding a menu, check it at a short, wide window and at a phone's width: those are where menus leave the screen.
 
+## Credits to keep
+
+The project's README credits two sources, and they stay credited wherever the project is published: the Liquid Glass UI engine (its repository and licence), and the Bilibili video by 弗里克-Fryderyk (BV1WM11zeEbE) that the Atlas view and the Navigator take their idea from.
+
 ## What must survive an edit
 
 - The three placeholders, each exactly once: `/*__DATA__*/null`, `/*__WIDGETS__*/`, `/*__VENDOR__*/`.

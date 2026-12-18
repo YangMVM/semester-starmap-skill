@@ -288,3 +288,8 @@ The glass (top-bar buttons, chips and search field, the note card, buttons in th
 To update the library: replace `vendor/liquid-glass/src`, then run `npm install` and `npm run build` in `vendor/build`, then `node build.js`.
 
 One local change has been made to the kit source: a `dropletSide` option on `GlassLayer`, so that a chip's gooey droplet can come off its left end (the "show only this" eye in the legend card). It is described in `vendor/liquid-glass/LOCAL-CHANGES.txt`.
+
+## Credits
+
+- **Glass engine**: Liquid Glass UI by Bilal Abdullah Gürşen, https://github.com/bilalgursen/liquid-glass (MIT; documentation at https://liquidglass.onemorethink.dev/docs). See "Liquid glass" above.
+- **Atlas and Navigator**: the idea of the Atlas view and of the Navigator comes from a video by the Bilibili creator 弗里克-Fryderyk, "马拉松风格的 Obsidian 卡片笔记法知识库：成为宇宙知识管理员（？）", https://www.bilibili.com/video/BV1WM11zeEbE/ . The implementation here is independent.
