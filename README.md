@@ -135,7 +135,7 @@ The simplest way to install and use the skill is to let the agent do it. Paste t
 
 ```text
 Install and use the "Semester Map" skill from
-https://github.com/mingyangqing-web/semester-starmap-skill
+https://github.com/YangMVM/semester-starmap-skill
 
 1. Clone the repository. If you have a skills folder, copy the `semester-starmap`
    folder into it; otherwise keep the clone anywhere you can read.

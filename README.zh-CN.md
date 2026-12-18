@@ -137,7 +137,7 @@ Tutorial 也在地图里。每道题都完整重述，解答先折叠起来，�
 
 ```text
 请安装并使用 “Semester Map” 这个 skill，仓库地址：
-https://github.com/mingyangqing-web/semester-starmap-skill
+https://github.com/YangMVM/semester-starmap-skill
 
 1. 克隆这个仓库。如果你有 skills 目录，把其中的 `semester-starmap` 文件夹复制进去；
    没有的话，把仓库放在任何你能读取的位置即可。
