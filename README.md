@@ -205,7 +205,7 @@ Building a course uses a lot of tokens. On a small subscription, one course at t
 | Tokens processed per course | about 20 to 50 million | about 30 to 80 million | about 45 to 125 million |
 | Against Full | about 40 % | about 65 % | 100 % |
 
-For a course of about ten lectures with tutorials. Full is the range of two courses measured with Claude (below); Lite and Standard are estimates worked out from it.
+For a course of about ten lectures with tutorials. Full is the range of two courses measured with Claude; Lite and Standard are estimates worked out from it.
 
 ### The same course, built by Claude and by DeepSeek
 
@@ -233,15 +233,11 @@ One lecture on its own (internal combustion engines):
 | Tokens processed in all | 2.8 million | 13.2 million |
 | Cost | covered by a subscription | $0.13 / ¥0.87 off-peak |
 
-- Not a controlled test. The Claude run was made with the same method just before it was packaged as this skill; the DeepSeek run used the skill, covered one more tutorial sheet, and includes some writers that stopped part-way and were restarted. The two companies also count tokens in their own way. None of this says anything about the quality of the notes.
-- DeepSeek took many more, smaller steps (about 1,470 against 220), and every step reads the conversation again. That is where most of the difference in the total comes from.
-- The number varies from run to run with the same tool, too. Another Claude course, Numerical and Statistical Methods (10 lectures, 10 tutorial sheets, 180 topics, 126 figures; coordinator Claude Fable 5.2, writers Claude Opus 5.5), took 125.5 million tokens processed and 1.28 million written, because its writers worked in smaller steps and looked at every figure in a browser.
-- DeepSeek's costs are worked out from its [published prices](https://api-docs.deepseek.com/quick_start/pricing/) on 18 December 2026. Peak hours (9:00 to 12:00 and 14:00 to 18:00 Beijing time on working days) cost twice as much. The run in the table fell partly in peak hours and came to $2.35 / ¥15.65.
-- Cached re-reads are by far the largest number and the cheapest kind of token, so the total looks more alarming than the bill.
+DeepSeek's costs are worked out from its [published prices](https://api-docs.deepseek.com/quick_start/pricing/) on 18 December 2026. Peak hours (9:00 to 12:00 and 14:00 to 18:00 Beijing time on working days) cost twice as much. The run in the table fell partly in peak hours and came to $2.35 / ¥15.65.
 
 ### Where the tokens go
 
-Shares of the larger Claude course (Numerical and Statistical Methods), weighted by price:
+Shares measured on another Claude course (Numerical and Statistical Methods, 10 lectures), weighted by price:
 
 | Part of the work | Share |
 |---|---|
