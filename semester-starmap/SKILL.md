@@ -23,6 +23,7 @@ A note on names: the project used to be called "Semester Starmap" and a note a "
 | `assets/starter/USER-GUIDE.md` | The manual for the person who studies from the map: views, marks, annotations, exam countdowns, screen sizes, syncing, asking for a course | Skim once; point the user to the project's copy when you hand over |
 | `assets/starter/knowledge/_authoring.md` | The house style for writers and the figure kit API | Before briefing writers; every writer reads the project's copy |
 | `assets/starter/knowledge/_examples/how-notes-work.md` | One topic that uses every block the reader understands | When unsure how a block is written |
+| `references/cost.md` | What a course costs in tokens, measured on the original project, and the three effort levels | Before the first run, and when the user asks about cost |
 | `references/acquiring-sources.md` | Getting slides and tutorials from a course site or local files, and preparing them (PDF, PPTX, notebooks, web pages) | Step 1 |
 | `references/writer-brief.md` | A brief template for the writer subagents, with the reasons behind each line | Step 3 |
 | `references/linking.md` | How to write the cross-chapter link list, with a worked excerpt | Step 5 |
@@ -65,9 +66,47 @@ Names starting with `_` or `.` are skipped by the build. The number in a name is
 One lecture is a lot of careful writing, and a course has eight to twelve of them plus tutorials. Doing it all in one context makes the later lectures worse, so the work is split:
 
 - **You are the coordinator.** You get the material, plan, brief, check, link, build and publish. You do not write chapters yourself, because your context is needed for the whole-course view that linking depends on.
-- **Each chapter is written by a subagent**, one per lecture and one per tutorial sheet or workshop (small ones can share), started several at a time so they run in parallel. Each one knows only what its brief says. In the original project the coordinator ran on the strongest model available and writers on a strong, cheaper one; if the user states a preference, follow it.
+- **Each chapter is written by a subagent**, one per lecture and one per tutorial sheet or workshop (small ones can share), started several at a time so they run in parallel. Each one knows only what its brief says. Which models do the coordinating and the writing depends on the effort level the user chose (next section).
 
 If you have no subagents, do the same steps in sequence, one lecture at a time, and re-read `_authoring.md` before each.
+
+## Any agent can run this
+
+The skill is plain instructions and scripts, and does not depend on one product. It has been used with Claude Code, with Codex and with a DeepSeek-based harness. Where a step names a capability, use what you have:
+
+| The skill says | If you do not have it |
+|---|---|
+| subagents writing in parallel | write the chapters yourself, one at a time, clearing or summarising your context between lectures |
+| a browser you can drive | ask the user to put the files in a folder |
+| a tool for asking the user questions | ask in plain text and wait for the answer |
+| publishing as a Claude artifact, with sync across devices | give the user `semester-starmap.html`; it works from disk or any static host, with marks kept in that browser and export / import as backup |
+| a preview pane | `node tools/serve.js`, or open the file |
+
+## Before any work: ask the user
+
+On the first run in a project (no `## Project settings` section in `knowledge/_authoring.md` yet), ask these before downloading, planning or writing anything. Ask them together, give the recommendation, and wait. Do not guess: each answer changes the cost by a large amount.
+
+1. **How do the course files get here?**
+   - *I download them by driving your browser* (recommended): the user is signed in to the course site, you list what is there, agree what to take and fetch it. Least work for the user. It costs about 15 % of a course's tokens.
+   - *You put the files in a folder*: the user downloads slides and tutorials themselves and tells you where they are. Cheapest, and the only way if you cannot drive a browser.
+2. **What should the notes contain?**
+   - *Notes only*: explanations, equations, worked examples, tutorial questions with solutions.
+   - *Notes with interactive figures* (recommended where the course leans on diagrams): the above plus figures the reader can move, drawn for each idea that a diagram explains. Figures are the largest single cost, close to a third of a course.
+3. **Which effort level?** Lite, Standard or Full. Read `references/cost.md`, then give the user the table below with its token estimates, say which you would pick for their subscription if they have told you it, and let them choose.
+
+| | Lite | Standard | Full |
+|---|---|---|---|
+| In short | notes without figures, short tutorial answers | notes, a few figures per lecture, full solutions | everything: many figures, sub-topics, links across courses |
+| Writers | one at a time, cheaper model | parallel, mid model | parallel, strong model |
+| Tokens written per course | about 0.4 million | about 0.8 million | about 1.3 million |
+| Tokens processed per course | about 45 million | about 85 million | about 140 million |
+| Against Full | about a third | about 60 % | 100 % |
+
+The estimates are for a course of about ten lectures with tutorials. Full was measured on the original project; the other two are worked out from it. Say so.
+
+If the answers to 2 and 3 disagree (Lite with figures, say), point it out and settle it: figures at Lite means one or two per lecture at most.
+
+Write the answers into `knowledge/_authoring.md` under a heading `## Project settings` (material: browser or folder; figures: yes or no, and how many per lecture; level; models for coordinator and writers; date). Writers read that file, so the settings reach them. On later runs read the section and do not ask again, unless the user wants to change something.
 
 ## Step 0. Set up the project (once)
 
@@ -77,7 +116,7 @@ If the folder has no `build.js`, create the project:
 node <skill>/scripts/init-project.js <target folder>
 ```
 
-It copies the starter, writes `.claude/launch.json` (a preview server named `starmap` on port 4173) and runs the first build, which passes with no courses and gives an empty map. Then settle three things with the user and record them where writers will see them, in `knowledge/_authoring.md`:
+It copies the starter, writes `.claude/launch.json` (a preview server named `starmap` on port 4173, for tools that read that file; others can ignore it) and runs the first build, which passes with no courses and gives an empty map. Then settle three more things with the user and record them where writers will see them, in `knowledge/_authoring.md`:
 
 - **Language of the notes.** The guide says British English; change that line if the user wants otherwise. The page's own interface is English.
 - **Which courses**, and which to do first. Do one course fully before starting the next, so the user can correct the style early.
@@ -87,7 +126,7 @@ If the project already exists, read its `knowledge/_authoring.md` and `README.md
 
 ## Step 1. Get the material
 
-Read `references/acquiring-sources.md`. In short:
+Read `references/acquiring-sources.md`. Follow the user's answer to the first question: drive the browser, or work from their folder. In short:
 
 1. Find out what exists: open the course page in a browser where the user is already signed in, or list the folder they gave you.
 2. Tell the user what is there and agree what to take. Lectures, tutorial questions and solutions, and workshops are the usual set. Past papers, mock exams, coursework briefs and data files only when the user says so. An approval for one course does not carry to the next.
@@ -110,6 +149,7 @@ Read the slide text of every lecture quickly and look at the contact sheets. Dec
 Read `references/writer-brief.md` and fill in one brief per lecture and per tutorial sheet. Writing the briefs to files in `knowledge/_sources/<CODE>/` (names starting with `_`) and pointing each agent at its file keeps them consistent and survives a lost session. The essentials each brief must carry, because the writer has nothing else:
 
 - the goal and the reader (a student revising for the exam);
+- the project's settings: whether to draw figures and how many, how full the tutorial solutions are, and which sources to read (from `## Project settings`);
 - "read `knowledge/_authoring.md` first and follow it";
 - the exact source paths for this lecture and which slides to cover;
 - its own chapter folder, its own widget file, its id prefix, and that it touches nothing else;

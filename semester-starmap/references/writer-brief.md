@@ -12,6 +12,9 @@ single-idea Markdown notes, for a student revising for the exam weeks after atte
 They want to understand each idea, see the diagram that explains it, and be able to reproduce the
 calculations.
 
+Project settings for this run: <level: Lite / Standard / Full>. <Figures: none / at most N per lecture / 5 to 9 per lecture.>
+<Lite: read the slide text only, and open page images only where the text is empty.>
+
 First read knowledge/_authoring.md in full and follow it exactly. It defines the topic format, the
 body syntax, how figures are written and the checks to run. knowledge/_template.md is a blank topic.
 <If available: <path>/example-topic.md and example-widget.js show the standard expected.>
@@ -55,6 +58,7 @@ vary, and anything in the slides that was wrong, ambiguous or missing, with how 
 
 | Line | What goes wrong without it |
 |---|---|
+| The project settings | The writer draws nine figures for a user who asked for none, or the other way round |
 | The reader and the goal | The writer transcribes slides in slide order |
 | "Read `_authoring.md` first" | Each chapter invents its own format; figures use `innerHTML` or ids and break on a shared page |
 | Exact source paths and slide range | The writer hunts for files, or two writers cover the same overflow slides |
@@ -68,4 +72,4 @@ vary, and anything in the slides that was wrong, ambiguous or missing, with how 
 
 One writer per lecture. Two short tutorial sheets can share a writer; a long workshop gets its own. A writer that is asked for two full lectures tends to thin out on the second. Start them all in one message so they run in parallel; eight to twelve at once has worked.
 
-Typical output per lecture: 7 to 12 topics (sub-topics included) and 5 to 9 figures. A lecture that is mostly history or overview has fewer figures; a derivation-heavy one may want sub-topics.
+Typical output per lecture at the Full level: 7 to 12 topics (sub-topics included) and 5 to 9 figures. `cost.md` gives the numbers for the other levels and what a writer costs. A lecture that is mostly history or overview has fewer figures; a derivation-heavy one may want sub-topics.

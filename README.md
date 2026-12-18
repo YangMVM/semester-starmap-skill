@@ -1,14 +1,17 @@
 <h1 align="center">Semester Map</h1>
 
+<p align="center"><b>English</b> · <a href="README.zh-CN.md">简体中文</a></p>
+
 <p align="center">
-  A skill for Claude that turns a semester of university courses into one interactive map of linked revision notes.
+  A skill for AI coding agents that turns a semester of university courses into one interactive map of linked revision notes.<br>
+  Works with Claude Code, Codex and other agentic tools.
 </p>
 
 <p align="center">
   <img src="docs/screenshots/map-3d.jpg" alt="The whole semester as a 3D map, in the dark look" width="100%">
 </p>
 
-Give Claude a course page link or a folder of slides. It reads every lecture and tutorial, writes one short note per idea, draws the figures, links the ideas by what depends on what, and builds a single page you can study from.
+Give your agent a course page link or a folder of slides. It reads every lecture and tutorial, writes one short note per idea, draws the figures, links the ideas by what depends on what, and builds a single page you can study from.
 
 ## Features
 
@@ -49,16 +52,42 @@ Tutorial sheets are part of the map. Each question is restated in full, with its
   <img src="docs/screenshots/tutorial.jpg" alt="A tutorial question with its solution folded away" width="100%">
 </p>
 
+### Annotate anything you read
+
+Select any text in a note and a small toolbar appears. With it you can:
+
+- **highlight** the passage,
+- **change the colour** of the text,
+- **draw a box** round it,
+- **write a comment** on it, kept as a card under the paragraph,
+- pick any colour for the next mark, from the seven presets or a colour picker.
+
+Click an annotation to recolour or remove it. Annotations stay attached to the words they cover, so they survive the notes being rebuilt.
+
+<p align="center">
+  <img src="docs/screenshots/annotate.jpg" alt="Selected text with the annotation toolbar, a highlight and a box" width="80%">
+</p>
+
 ### Track what you know
 
 - **Marks**: Key point, Mastered, Not yet, on every topic. Filter the map or the list by any of them.
-- **Annotations**: select text in a note to highlight it, colour it, box it, or write your own note on it.
 - **Exam countdowns**: set a date per course and see what is left, with how many topics are still not mastered.
-- **Sync**: published as a Claude artifact, your marks, annotations and exam dates follow you across devices. Opened as a file, they stay in that browser, with export and import as backup.
 
 <p align="center">
   <img src="docs/screenshots/list.jpg" alt="The List view with a chapter open, in the dark look" width="100%">
 </p>
+
+### Your marks and annotations on every device
+
+Marks, annotations and exam dates are yours, not part of the notes, so they are stored apart from the page. How they travel depends on your tool:
+
+- **With Claude**: publish the page as a Claude artifact. Marks, annotations and exam dates are then saved to your account and sync between your devices by themselves. Each reader's data is private to them. The light on the **My notes** button (top right) is green when sync is working.
+- **With any other tool, or as a plain file**: everything works, and your marks are kept in the browser you used. To carry them to another device:
+  1. Keep `semester-starmap.html` somewhere all your devices can reach, a cloud drive for example, and open it from there.
+  2. On the first device, open **My notes** (top right) and choose **Export marks, notes and exam dates**. It saves one small file.
+  3. On the other device, open **My notes** and choose **Import from a file…**. Importing merges, so nothing already there is lost, and importing the same file twice does no harm.
+
+  Putting the page on a cloud drive moves the notes, not your marks: marks live in the browser, which is why the export file is needed.
 
 ### Light and dark
 
@@ -66,22 +95,50 @@ Two looks, switched with one button. Until you choose, the page follows your dev
 
 ## How it works
 
-Notes are plain Markdown files in folders, one file per topic. A build script checks them (ids, links, figures) and writes one self-contained HTML page. The skill tells Claude how to run the whole pipeline:
+Notes are plain Markdown files in folders, one file per topic. A build script checks them (ids, links, figures) and writes one self-contained HTML page. The skill tells the agent how to run the whole pipeline:
 
-1. **Get the material** from a course page (Moodle, Canvas and the like) or local PDF and PowerPoint files, after agreeing with you what to take.
-2. **Plan the course**: one chapter per lecture, plus the tutorials.
-3. **Write in parallel**: one writer per lecture, each with its own brief, so a whole course takes one sitting.
-4. **Check** every note and figure, then **link** the chapters together.
-5. **Build, preview and publish.**
+1. **Ask first.** On the first run the agent asks how the files should arrive, whether you want interactive figures, and which effort level to use.
+2. **Get the material** from a course page (Moodle, Canvas and the like) or local PDF and PowerPoint files, after agreeing with you what to take.
+3. **Plan the course**: one chapter per lecture, plus the tutorials.
+4. **Write**: one writer per lecture, each with its own brief, in parallel where the tool allows.
+5. **Check** every note and figure, then **link** the chapters together.
+6. **Build, preview and publish.**
 
-## Install
+## Quick start: a prompt for your agent
 
-Copy the `semester-starmap` folder into your skills folder:
+The simplest way to install and use the skill is to let the agent do it. Paste this into your agentic tool and fill in the last two lines:
 
-- Claude Code, for one project: `<project>/.claude/skills/semester-starmap/`
-- Claude Code, for every project: `~/.claude/skills/semester-starmap/`
+```text
+Install and use the "Semester Map" skill from
+https://github.com/mingyangqing-web/semester-starmap-skill
 
-Then ask Claude for something like "set up a semester map for my courses" or "add this module to my map", with a course page link or a folder of slides.
+1. Clone the repository. If you have a skills folder, copy the `semester-starmap`
+   folder into it; otherwise keep the clone anywhere you can read.
+2. Read `semester-starmap/SKILL.md` in full, and the reference files it points to
+   as each step needs them. Follow it exactly.
+3. Check that I have Node 18 or later and Python 3 with `pymupdf` and `pillow`.
+   Tell me what is missing and ask before installing anything.
+4. Before any other work, ask me the first-run questions in SKILL.md: how the course
+   files get here, whether I want interactive figures, and which effort level
+   (Lite, Standard or Full), with the token estimate for each.
+5. Then create the project and build my first course. Do one course fully before
+   starting another, and show me the page when it builds.
+
+Project folder: <where the notes should live>
+My course: <a course page link, or the folder that holds the slides and tutorials>
+```
+
+## Install by hand
+
+Copy the `semester-starmap` folder to where your tool looks for skills:
+
+- **Claude Code**, for one project: `<project>/.claude/skills/semester-starmap/`
+- **Claude Code**, for every project: `~/.claude/skills/semester-starmap/`
+- **Codex and other agents**: clone the repository anywhere and tell the agent to read `semester-starmap/SKILL.md`. The `AGENTS.md` file at the root of this repository says the same to tools that read it.
+
+Then ask for something like "set up a semester map for my courses" or "add this module to my map", with a course page link or a folder of slides.
+
+The skill is plain instructions and scripts. Where your tool has no subagents, no browser control or no artifact publishing, the skill says what to do instead: write chapters one at a time, work from a folder of files, and use the built HTML file directly.
 
 ### What you need
 
@@ -89,11 +146,40 @@ Then ask Claude for something like "set up a semester map for my courses" or "ad
 - Python 3 with `pymupdf` and `pillow`, to prepare PDF slides.
 - LibreOffice, only if your slides are PowerPoint or Word files.
 
+## Token cost: read this before you start
+
+Building a course uses a lot of tokens. On a small subscription, one course at the highest level can take a week of allowance. The agent asks you to choose a level before it starts.
+
+| | Lite | Standard | Full |
+|---|---|---|---|
+| What you get | notes without figures, short tutorial answers | notes, 2 or 3 figures per lecture, full solutions | 5 to 9 figures per lecture, sub-topics, links across courses |
+| Writers | one at a time, cheaper model | parallel, mid model | parallel, strong model |
+| Tokens written per course | about 0.4 million | about 0.8 million | about 1.3 million |
+| Tokens processed per course | about 45 million | about 85 million | about 140 million |
+| Against Full | about a third | about 60 % | 100 % |
+
+For a course of about ten lectures with tutorials. Full was measured on the project this skill came from (four courses, 678 topics, 496 figures); Lite and Standard are estimates worked out from it. Other tools and models will differ.
+
+Where the tokens go when building a course, measured on that project and weighted by price:
+
+| Part of the work | Share |
+|---|---|
+| Interactive figures | 31 % |
+| Writing the notes | 24 % |
+| Getting the material by driving a browser | 15 % |
+| Reading the slides | 13 % |
+| Publishing | 8 % |
+| Checks and fixes | 6 % |
+| Coordination and linking | 3 % |
+
+So the two big savings are **leaving out the figures** (about a third) and **putting the files in a folder yourself** instead of having the agent drive a browser (about 15 %). Figures can be added later, lecture by lecture. Details are in [`semester-starmap/references/cost.md`](semester-starmap/references/cost.md).
+
 ## What is inside
 
 | Path | What it is |
 |---|---|
-| `semester-starmap/SKILL.md` | The instructions Claude follows |
+| `semester-starmap/SKILL.md` | The instructions the agent follows |
+| `AGENTS.md` | A pointer to the skill for tools that read that file |
 | `semester-starmap/references/` | Guides for each step, and example notes that show the expected standard |
 | `semester-starmap/scripts/init-project.js` | Creates a new project from the starter |
 | `semester-starmap/assets/starter/` | The engine: build script, page template, tools, and an empty notes folder |

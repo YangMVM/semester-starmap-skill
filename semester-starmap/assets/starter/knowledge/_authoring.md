@@ -17,7 +17,7 @@ A student revising for the exam, who attended the lecture weeks ago. They want t
 - **One `:::key` box per topic** with the single thing to remember. Use `:::warn` for the usual mistake, `:::def` for a definition.
 - **Figures carry the explanation.** These lectures lean on diagrams, so the notes must too. See "Figures" below.
 
-Aim for 7 to 12 topics per lecture (sub-topics count), and 5 to 9 figures per lecture.
+Aim for 7 to 12 topics per lecture (sub-topics count), and 5 to 9 figures per lecture, unless the project's settings (below, if present) say otherwise: a project may ask for fewer figures or none.
 
 ## Files
 
