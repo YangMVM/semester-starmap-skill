@@ -96,11 +96,25 @@ Click an annotation to recolour or remove it. Annotations stay attached to the w
 ### Track what you know
 
 - **Marks**: Key point, Mastered, Not yet, on every topic. Filter the map or the list by any of them.
-- **Exam countdowns**: set a date per course and see what is left, with how many topics are still not mastered.
 
 <p align="center">
   <img src="docs/screenshots/list.jpg" alt="The List view with a chapter open, in the dark look" width="100%">
 </p>
+
+### Exam countdowns, with a daily pace
+
+Open **Exams** in the top bar and give each course its exam date, with a start time if you know it. From then on the map keeps count for you:
+
+- **The next exam first**, in large figures, with every other course below it.
+- **A pace for each course**: how many topics you have not marked as mastered yet, and how many a day that makes until the exam. Mark topics as mastered and the number falls.
+- **Colours that warn you**: a countdown turns amber inside two weeks and red inside three days.
+- **In sight wherever you are**: in the top bar with the soonest exam first, on each course in the left panel, beside the course names on the map and in the List, and on the course's own card.
+
+<p align="center">
+  <img src="docs/screenshots/exams.jpg" alt="The exam plan open over the 2D map: days to go and topics a day for four courses" width="100%">
+</p>
+
+<p align="center"><sub>The dates in this picture are examples.</sub></p>
 
 ### Your marks and annotations on every device
 
