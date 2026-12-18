@@ -87,22 +87,22 @@ The skill is plain instructions and scripts, and does not depend on one product.
 On the first run in a project (no `## Project settings` section in `knowledge/_authoring.md` yet), ask these before downloading, planning or writing anything. Ask them together, give the recommendation, and wait. Do not guess: each answer changes the cost by a large amount.
 
 1. **How do the course files get here?**
-   - *I download them by driving your browser* (recommended): the user is signed in to the course site, you list what is there, agree what to take and fetch it. Least work for the user. It costs about 15 % of a course's tokens.
-   - *You put the files in a folder*: the user downloads slides and tutorials themselves and tells you where they are. Cheapest, and the only way if you cannot drive a browser.
+   - *I download them by driving your browser* (recommended): the user is signed in to the course site, you list what is there, agree what to take and fetch it. Least work for the user, and only about 4 % of a course's tokens.
+   - *You put the files in a folder*: the user downloads slides and tutorials themselves and tells you where they are. The only way if you cannot drive a browser.
 2. **What should the notes contain?**
    - *Notes only*: explanations, equations, worked examples, tutorial questions with solutions.
-   - *Notes with interactive figures* (recommended where the course leans on diagrams): the above plus figures the reader can move, drawn for each idea that a diagram explains. Figures are the largest single cost, close to a third of a course.
+   - *Notes with interactive figures* (recommended where the course leans on diagrams): the above plus figures the reader can move, drawn for each idea that a diagram explains. Figures are the largest single cost, close to half of a course.
 3. **Which effort level?** Lite, Standard or Full. Read `references/cost.md`, then give the user the table below with its token estimates, say which you would pick for their subscription if they have told you it, and let them choose.
 
 | | Lite | Standard | Full |
 |---|---|---|---|
 | In short | notes without figures, short tutorial answers | notes, a few figures per lecture, full solutions | everything: many figures, sub-topics, links across courses |
 | Writers | one at a time, cheaper model | parallel, mid model | parallel, strong model |
-| Tokens written per course | about 0.4 million | about 0.8 million | about 1.3 million |
-| Tokens processed per course | about 45 million | about 85 million | about 140 million |
-| Against Full | about a third | about 60 % | 100 % |
+| Tokens written per course | about 0.5 million | about 0.85 million | about 1.3 million |
+| Tokens processed per course | about 50 million | about 80 million | about 125 million |
+| Against Full | about 40 % | about 65 % | 100 % |
 
-The estimates are for a course of about ten lectures with tutorials. Full was measured on the original project; the other two are worked out from it. Say so.
+The estimates are for a course of about ten lectures with tutorials. Full was measured; the other two are worked out from it. Say so. `cost.md` also has a whole course measured with DeepSeek, with its price, for users who pay per token.
 
 If the answers to 2 and 3 disagree (Lite with figures, say), point it out and settle it: figures at Lite means one or two per lecture at most.
 

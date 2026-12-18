@@ -1,4 +1,10 @@
-<h1 align="center">Semester Map</h1>
+<h1 align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/logo/logo-dark.svg">
+    <img src="docs/logo/logo.svg" alt="Semester Map logo" width="52" align="absmiddle">
+  </picture>
+  Semester Map
+</h1>
 
 <p align="center"><b>English</b> · <a href="README.zh-CN.md">简体中文</a></p>
 
@@ -12,6 +18,50 @@
 </p>
 
 Give your agent a course page link or a folder of slides. It reads every lecture and tutorial, writes one short note per idea, draws the figures, links the ideas by what depends on what, and builds a single page you can study from.
+
+## Quick start: a prompt for your agent
+
+The simplest way to install and use the skill is to let the agent do it. Paste this into your agentic tool and fill in the last two lines:
+
+```text
+Install and use the "Semester Map" skill from
+https://github.com/YangMVM/semester-starmap-skill
+
+1. Clone the repository. If you have a skills folder, copy the `semester-starmap`
+   folder into it; otherwise keep the clone anywhere you can read.
+2. Read `semester-starmap/SKILL.md` in full, and the reference files it points to
+   as each step needs them. Follow it exactly.
+3. Check that I have Node 18 or later and Python 3 with `pymupdf` and `pillow`.
+   Tell me what is missing and ask before installing anything.
+4. Before any other work, ask me the first-run questions in SKILL.md: how the course
+   files get here, whether I want interactive figures, and which effort level
+   (Lite, Standard or Full), with the token estimate for each.
+5. Then create the project and build my first course. Do one course fully before
+   starting another, and show me the page when it builds.
+
+Project folder: <where the notes should live>
+My course: <a course page link, or the folder that holds the slides and tutorials>
+```
+
+## Install by hand
+
+Copy the `semester-starmap` folder to where your tool looks for skills:
+
+- **Claude Code**, for one project: `<project>/.claude/skills/semester-starmap/`
+- **Claude Code**, for every project: `~/.claude/skills/semester-starmap/`
+- **Codex and other agents**: clone the repository anywhere and tell the agent to read `semester-starmap/SKILL.md`. The `AGENTS.md` file at the root of this repository says the same to tools that read it.
+
+Then ask for something like "set up a semester map for my courses" or "add this module to my map", with a course page link or a folder of slides.
+
+The skill is plain instructions and scripts. Where your tool has no subagents, no browser control or no artifact publishing, the skill says what to do instead: write chapters one at a time, work from a folder of files, and use the built HTML file directly.
+
+### What you need
+
+- Node 18 or later, to build and preview the page.
+- Python 3 with `pymupdf` and `pillow`, to prepare PDF slides.
+- LibreOffice, only if your slides are PowerPoint or Word files.
+
+A course uses a lot of tokens: see [Token cost](#token-cost-read-this-before-you-start) before you start.
 
 ## Features
 
@@ -143,75 +193,65 @@ Notes are plain Markdown files in folders, one file per topic. A build script ch
 5. **Check** every note and figure, then **link** the chapters together.
 6. **Build, preview and publish.**
 
-## Quick start: a prompt for your agent
-
-The simplest way to install and use the skill is to let the agent do it. Paste this into your agentic tool and fill in the last two lines:
-
-```text
-Install and use the "Semester Map" skill from
-https://github.com/YangMVM/semester-starmap-skill
-
-1. Clone the repository. If you have a skills folder, copy the `semester-starmap`
-   folder into it; otherwise keep the clone anywhere you can read.
-2. Read `semester-starmap/SKILL.md` in full, and the reference files it points to
-   as each step needs them. Follow it exactly.
-3. Check that I have Node 18 or later and Python 3 with `pymupdf` and `pillow`.
-   Tell me what is missing and ask before installing anything.
-4. Before any other work, ask me the first-run questions in SKILL.md: how the course
-   files get here, whether I want interactive figures, and which effort level
-   (Lite, Standard or Full), with the token estimate for each.
-5. Then create the project and build my first course. Do one course fully before
-   starting another, and show me the page when it builds.
-
-Project folder: <where the notes should live>
-My course: <a course page link, or the folder that holds the slides and tutorials>
-```
-
-## Install by hand
-
-Copy the `semester-starmap` folder to where your tool looks for skills:
-
-- **Claude Code**, for one project: `<project>/.claude/skills/semester-starmap/`
-- **Claude Code**, for every project: `~/.claude/skills/semester-starmap/`
-- **Codex and other agents**: clone the repository anywhere and tell the agent to read `semester-starmap/SKILL.md`. The `AGENTS.md` file at the root of this repository says the same to tools that read it.
-
-Then ask for something like "set up a semester map for my courses" or "add this module to my map", with a course page link or a folder of slides.
-
-The skill is plain instructions and scripts. Where your tool has no subagents, no browser control or no artifact publishing, the skill says what to do instead: write chapters one at a time, work from a folder of files, and use the built HTML file directly.
-
-### What you need
-
-- Node 18 or later, to build and preview the page.
-- Python 3 with `pymupdf` and `pillow`, to prepare PDF slides.
-- LibreOffice, only if your slides are PowerPoint or Word files.
-
 ## Token cost: read this before you start
 
 Building a course uses a lot of tokens. On a small subscription, one course at the highest level can take a week of allowance. The agent asks you to choose a level before it starts.
 
 | | Lite | Standard | Full |
 |---|---|---|---|
-| What you get | notes without figures, short tutorial answers | notes, 2 or 3 figures per lecture, full solutions | 5 to 9 figures per lecture, sub-topics, links across courses |
+| What you get | notes without figures, short tutorial answers | notes, 2 or 3 figures per lecture, full solutions | 5 or more figures per lecture, sub-topics, links across courses |
 | Writers | one at a time, cheaper model | parallel, mid model | parallel, strong model |
-| Tokens written per course | about 0.4 million | about 0.8 million | about 1.3 million |
-| Tokens processed per course | about 45 million | about 85 million | about 140 million |
-| Against Full | about a third | about 60 % | 100 % |
+| Tokens written per course | about 0.5 million | about 0.85 million | about 1.3 million |
+| Tokens processed per course | about 50 million | about 80 million | about 125 million |
+| Against Full | about 40 % | about 65 % | 100 % |
 
-For a course of about ten lectures with tutorials. Full was measured on the project this skill came from (four courses, 678 topics, 496 figures); Lite and Standard are estimates worked out from it. Other tools and models will differ.
+For a course of about ten lectures with tutorials. Full is measured (Claude, below); Lite and Standard are estimates worked out from it.
 
-Where the tokens go when building a course, measured on that project and weighted by price:
+### Two whole courses, measured
+
+Both were built with this skill at the Full level, from the course page to the finished map. The numbers come from the tools' own session records.
+
+| | Claude | DeepSeek |
+|---|---|---|
+| Tool | Claude Code | DeepSeek Harness |
+| Models | coordinator **Claude Fable 5.2**, writers **Claude Opus 5.5** | **DeepSeek-V4.1-Flash** (`deepseek-flash`, high effort) for everything |
+| Course | Numerical and Statistical Methods: 10 lectures, 10 tutorial sheets | Vehicle Dynamics: 9 lectures, 4 tutorial sheets |
+| Result | 180 topics, 126 figures | 122 topics, 93 figures |
+| New input tokens | 3.9 million | 1.4 million |
+| Cached input tokens (re-reads) | 120.4 million | 235.6 million |
+| Tokens written | 1.28 million | 1.64 million |
+| **Tokens processed in all** | **125.5 million** | **238.6 million** |
+| Cost | covered by a subscription | **$1.91 / ¥12.71** off-peak, $3.81 / ¥25.42 at peak hours |
+
+One lecture on its own, the same one (internal combustion engines) written by each:
+
+| | Claude Fable 5.2 | DeepSeek-V4.1-Flash |
+|---|---|---|
+| New input tokens | 0.55 million | 0.09 million |
+| Cached input tokens | 2.2 million | 12.9 million |
+| Tokens written | 95 thousand | 130 thousand |
+| Tokens processed in all | 2.8 million | 13.2 million |
+| Cost | covered by a subscription | $0.13 / ¥0.87 off-peak |
+
+- The two courses differ in size and subject, and the two companies count tokens in their own way, so compare them as orders of magnitude. This says nothing about the quality of the notes.
+- DeepSeek's costs are worked out from its [published prices](https://api-docs.deepseek.com/quick_start/pricing/) on 18 December 2026. Peak hours (9:00 to 12:00 and 14:00 to 18:00 Beijing time on working days) cost twice as much. The run in the table fell partly in peak hours and came to $2.35 / ¥15.65.
+- Cached re-reads are by far the largest number and the cheapest kind of token, so the total looks more alarming than the bill.
+
+### Where the tokens go
+
+Shares of the Claude course above, weighted by price:
 
 | Part of the work | Share |
 |---|---|
-| Interactive figures | 31 % |
-| Writing the notes | 24 % |
-| Getting the material by driving a browser | 15 % |
-| Reading the slides | 13 % |
-| Publishing | 8 % |
-| Checks and fixes | 6 % |
+| Interactive figures: writing and testing them | 32 % |
+| Interactive figures: looking at them in a browser and fixing them | 14 % |
+| Writing the notes | 28 % |
+| Reading the slides | 16 % |
+| Getting the files by driving a browser | 4 % |
+| Checks | 3 % |
 | Coordination and linking | 3 % |
 
-So the two big savings are **leaving out the figures** (about a third) and **putting the files in a folder yourself** instead of having the agent drive a browser (about 15 %). Figures can be added later, lecture by lecture. Details are in [`semester-starmap/references/cost.md`](semester-starmap/references/cost.md).
+So the one big saving is **leaving out the interactive figures**, which take close to half. They can be added later, lecture by lecture. Having the agent fetch the files from the course page costs little. Details are in [`semester-starmap/references/cost.md`](semester-starmap/references/cost.md).
 
 ## What is inside
 

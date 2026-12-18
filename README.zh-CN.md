@@ -1,4 +1,10 @@
-<h1 align="center">Semester Map</h1>
+<h1 align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/logo/logo-dark.svg">
+    <img src="docs/logo/logo.svg" alt="Semester Map logo" width="52" align="absmiddle">
+  </picture>
+  Semester Map
+</h1>
 
 <p align="center"><a href="README.md">English</a> · <b>简体中文</b></p>
 
@@ -14,6 +20,49 @@
 把课程页面的链接，或者一个装着课件的文件夹交给你的智能体。它会读完每一讲和每一份 tutorial，为每个知识点写一条简短的笔记，画出配图，按“谁依赖谁”把知识点连起来，最后生成一个可以直接用来复习的网页。
 
 > 页面界面和生成的笔记默认是英文，笔记语言可以在首次使用时让智能体改成别的。
+
+## 快速开始：发给智能体的提示词
+
+最简单的安装和使用方式，是让智能体自己来。把下面这段粘贴到你的智能体工具里，并填好最后两行：
+
+```text
+请安装并使用 “Semester Map” 这个 skill，仓库地址：
+https://github.com/YangMVM/semester-starmap-skill
+
+1. 克隆这个仓库。如果你有 skills 目录，把其中的 `semester-starmap` 文件夹复制进去；
+   没有的话，把仓库放在任何你能读取的位置即可。
+2. 完整阅读 `semester-starmap/SKILL.md`，并在每一步需要时阅读它指向的参考文件。
+   严格按照它执行。
+3. 检查我的电脑是否有 Node 18 或更高版本，以及带 `pymupdf` 和 `pillow` 的 Python 3。
+   缺什么先告诉我，安装任何东西之前先问我。
+4. 在做任何其他工作之前，先问我 SKILL.md 里的首次使用问题：课件怎么获取、
+   要不要互动图、用哪个档位（Lite、Standard 或 Full），并给出每个档位的 token 预估。
+5. 然后创建项目，生成我的第一门课。一门课完整做完再开始下一门，
+   页面构建出来后给我看。
+
+项目文件夹：<笔记要放在哪里>
+我的课程：<课程页面链接，或者存放课件和 tutorial 的文件夹>
+```
+
+## 手动安装
+
+把 `semester-starmap` 文件夹复制到你的工具读取 skill 的位置：
+
+- **Claude Code**，只给一个项目用：`<项目>/.claude/skills/semester-starmap/`
+- **Claude Code**，所有项目都能用：`~/.claude/skills/semester-starmap/`
+- **Codex 和其他智能体**：把仓库克隆到任意位置，让智能体去读 `semester-starmap/SKILL.md`。仓库根目录的 `AGENTS.md` 也是为会读取这个文件的工具准备的。
+
+然后对它说类似“帮我的课程建一个 semester map”或“把这门课加进我的地图”，并附上课程页面链接或课件文件夹。
+
+这个 skill 只是说明文字和脚本。如果你的工具没有子智能体、不能控制浏览器、或者不能发布 artifact，skill 里写了替代做法：一章一章顺序写、从文件夹读取课件、直接使用生成的 HTML 文件。
+
+### 需要的环境
+
+- Node 18 或更高版本，用于构建和预览页面。
+- Python 3，并安装 `pymupdf` 和 `pillow`，用于处理 PDF 课件。
+- LibreOffice，仅在课件是 PowerPoint 或 Word 文件时需要。
+
+生成一门课会消耗很多 token，开始前请先看[Token 消耗](#token-消耗开始前请先看)。
 
 ## 功能
 
@@ -145,74 +194,65 @@ Tutorial 也在地图里。每道题都完整重述，解答先折叠起来，�
 5. **检查**每条笔记和每张图，再把各章**连起来**。
 6. **构建、预览、发布。**
 
-## 快速开始：发给智能体的提示词
-
-最简单的安装和使用方式，是让智能体自己来。把下面这段粘贴到你的智能体工具里，并填好最后两行：
-
-```text
-请安装并使用 “Semester Map” 这个 skill，仓库地址：
-https://github.com/YangMVM/semester-starmap-skill
-
-1. 克隆这个仓库。如果你有 skills 目录，把其中的 `semester-starmap` 文件夹复制进去；
-   没有的话，把仓库放在任何你能读取的位置即可。
-2. 完整阅读 `semester-starmap/SKILL.md`，并在每一步需要时阅读它指向的参考文件。
-   严格按照它执行。
-3. 检查我的电脑是否有 Node 18 或更高版本，以及带 `pymupdf` 和 `pillow` 的 Python 3。
-   缺什么先告诉我，安装任何东西之前先问我。
-4. 在做任何其他工作之前，先问我 SKILL.md 里的首次使用问题：课件怎么获取、
-   要不要互动图、用哪个档位（Lite、Standard 或 Full），并给出每个档位的 token 预估。
-5. 然后创建项目，生成我的第一门课。一门课完整做完再开始下一门，
-   页面构建出来后给我看。
-
-项目文件夹：<笔记要放在哪里>
-我的课程：<课程页面链接，或者存放课件和 tutorial 的文件夹>
-```
-
-## 手动安装
-
-把 `semester-starmap` 文件夹复制到你的工具读取 skill 的位置：
-
-- **Claude Code**，只给一个项目用：`<项目>/.claude/skills/semester-starmap/`
-- **Claude Code**，所有项目都能用：`~/.claude/skills/semester-starmap/`
-- **Codex 和其他智能体**：把仓库克隆到任意位置，让智能体去读 `semester-starmap/SKILL.md`。仓库根目录的 `AGENTS.md` 也是为会读取这个文件的工具准备的。
-
-然后对它说类似“帮我的课程建一个 semester map”或“把这门课加进我的地图”，并附上课程页面链接或课件文件夹。
-
-这个 skill 只是说明文字和脚本。如果你的工具没有子智能体、不能控制浏览器、或者不能发布 artifact，skill 里写了替代做法：一章一章顺序写、从文件夹读取课件、直接使用生成的 HTML 文件。
-
-### 需要的环境
-
-- Node 18 或更高版本，用于构建和预览页面。
-- Python 3，并安装 `pymupdf` 和 `pillow`，用于处理 PDF 课件。
-- LibreOffice，仅在课件是 PowerPoint 或 Word 文件时需要。
-
 ## Token 消耗：开始前请先看
 
 生成一门课非常消耗 token。订阅档位较低时，用最高档做一门课可能要用掉一周的额度。智能体会在开始前让你选一个档位。
 
 | | Lite | Standard | Full |
 |---|---|---|---|
-| 得到什么 | 不带图的笔记，tutorial 答案较短 | 笔记，每讲 2 到 3 张图，完整解答 | 每讲 5 到 9 张图，带子主题和跨课程连线 |
+| 得到什么 | 不带图的笔记，tutorial 答案较短 | 笔记，每讲 2 到 3 张图，完整解答 | 每讲 5 张以上的图，带子主题和跨课程连线 |
 | 写作方式 | 逐章顺序写，用便宜一些的模型 | 并行，中档模型 | 并行，高档模型 |
-| 每门课写出的 token | 约 40 万 | 约 80 万 | 约 130 万 |
-| 每门课处理的 token | 约 4500 万 | 约 8500 万 | 约 1.4 亿 |
-| 相对 Full | 约三分之一 | 约 60% | 100% |
+| 每门课写出的 token | 约 50 万 | 约 85 万 | 约 130 万 |
+| 每门课处理的 token | 约 5000 万 | 约 8000 万 | 约 1.25 亿 |
+| 相对 Full | 约 40% | 约 65% | 100% |
 
-以上按一门约十讲、带 tutorial 的课程估算。Full 一档是在这个 skill 的原始项目上实测的（四门课、678 个主题、496 张图）；Lite 和 Standard 是据此推算的估计值。换别的工具或模型，数字会不同。
+以上按一门约十讲、带 tutorial 的课程估算。Full 是实测值（见下面的 Claude 一列），Lite 和 Standard 是据此推算的估计值。
 
-生成一门课时 token 花在哪里（原始项目实测，按价格加权）：
+### 两门完整课程的实测数据
+
+两门课都是用这个 skill 按 Full 档位做的，从课程页面一直做到成品地图。数字来自各工具自己的会话记录。
+
+| | Claude | DeepSeek |
+|---|---|---|
+| 工具 | Claude Code | DeepSeek Harness |
+| 模型 | 统筹 **Claude Fable 5.2**，写作 **Claude Opus 5.5** | 全程 **DeepSeek-V4.1-Flash**（`deepseek-flash`，high 档思考） |
+| 课程 | 数值与统计方法：10 讲，10 份 tutorial | 车辆动力学：9 讲，4 份 tutorial |
+| 成果 | 180 个主题，126 张互动图 | 122 个主题，93 张互动图 |
+| 新输入 token | 390 万 | 144 万 |
+| 缓存输入 token（重复读取） | 1.204 亿 | 2.356 亿 |
+| 写出的 token | 128 万 | 164 万 |
+| **处理的 token 总数** | **1.255 亿** | **2.386 亿** |
+| 费用 | 包含在订阅内 | 空闲时段 **¥12.71 / $1.91**，高峰时段 ¥25.42 / $3.81 |
+
+单独看一讲，同一讲（内燃机）分别由两个模型写：
+
+| | Claude Fable 5.2 | DeepSeek-V4.1-Flash |
+|---|---|---|
+| 新输入 token | 55 万 | 9 万 |
+| 缓存输入 token | 220 万 | 1290 万 |
+| 写出的 token | 9.5 万 | 13 万 |
+| 处理的 token 总数 | 280 万 | 1320 万 |
+| 费用 | 包含在订阅内 | 空闲时段 ¥0.87 / $0.13 |
+
+- 两门课的内容和规模不同，两家计算 token 的方式也不同，所以只适合比较数量级。这些数字不代表笔记质量的高低。
+- DeepSeek 的费用按 2026 年 12 月 18 日的[官方价格](https://api-docs.deepseek.com/zh-cn/quick_start/pricing/)换算。高峰时段（北京时间工作日 9:00 至 12:00、14:00 至 18:00）价格是空闲时段的两倍。表中这次运行有一部分落在高峰时段，合计 ¥15.65 / $2.35。
+- 数字最大的是缓存的重复读取，它也是最便宜的一种 token，所以总数看着吓人，实际费用没有那么高。
+
+### Token 花在哪里
+
+上面那门 Claude 课程的占比，按价格加权：
 
 | 环节 | 占比 |
 |---|---|
-| 互动图 | 31% |
-| 写笔记 | 24% |
-| 控制浏览器获取课件 | 15% |
-| 阅读课件 | 13% |
-| 发布 | 8% |
-| 检查和修正 | 6% |
+| 互动图：编写和测试 | 32% |
+| 互动图：在浏览器里逐张查看和修正 | 14% |
+| 写笔记 | 28% |
+| 阅读课件 | 16% |
+| 控制浏览器获取课件 | 4% |
+| 检查 | 3% |
 | 统筹和连接章节 | 3% |
 
-所以最省 token 的两个办法是：**不要互动图**（省约三分之一），以及**自己把课件放进文件夹**，不让智能体控制浏览器去下载（省约 15%）。图可以以后再一讲一讲地补。详细说明见 [`semester-starmap/references/cost.md`](semester-starmap/references/cost.md)。
+所以真正能大幅省 token 的只有一项：**不要互动图**，它占了将近一半。图可以以后再一讲一讲地补。让智能体从课程页面下载课件花费很少。详细说明见 [`semester-starmap/references/cost.md`](semester-starmap/references/cost.md)。
 
 ## 仓库内容
 
