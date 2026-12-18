@@ -1,0 +1,19 @@
+Local changes to the Liquid Glass UI source in this folder
+=========================================================
+
+The files in src/ are the published kit (see COMMIT) with these changes, made for Semester Map.
+All of them are in glass-layer.tsx, and every changed place is marked "LOCAL CHANGE".
+
+1. dropletSide ('end' by default, as published; 'start' is new). With 'start' the single gooey droplet
+   comes off the left end of the body and the body pulls back to the right: the body's shift (bodyX)
+   and the droplet's place (droplet.x) are mirrored. Rows of droplets are unchanged.
+
+2. With dropletSide 'start', a press no longer melts a separated droplet back in. As published, a
+   droplet melts in while its host is pressed; here the host is held and dragged to let the droplet
+   out, so it has to be able to come out under the pointer.
+
+3. dropletSize (px; left out, the droplet is as tall as the host, as published). The droplet's
+   diameter, so that hosts of different heights can have droplets of one size. It sets the droplet's
+   radius, its place and how far the body pulls back.
+
+Everything else is as published. After changing anything here, rebuild the bundle: vendor/build, npm run build.

@@ -1,0 +1,8 @@
+{
+  "name": "semester-map-glass-bundle",
+  "private": true,
+  "description": "Bundles the Liquid Glass UI engine (MIT, github.com/bilalgursen/liquid-glass) with a small adapter into src/vendor/liquid-glass.bundle.js",
+  "scripts": { "build": "node build.mjs" },
+  "dependencies": { "react": "19.2.0", "react-dom": "19.2.0" },
+  "devDependencies": { "esbuild": "0.25.10" }
+}
