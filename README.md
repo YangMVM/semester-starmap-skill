@@ -201,29 +201,29 @@ Building a course uses a lot of tokens. On a small subscription, one course at t
 |---|---|---|---|
 | What you get | notes without figures, short tutorial answers | notes, 2 or 3 figures per lecture, full solutions | 5 or more figures per lecture, sub-topics, links across courses |
 | Writers | one at a time, cheaper model | parallel, mid model | parallel, strong model |
-| Tokens written per course | about 0.5 million | about 0.85 million | about 1.3 million |
-| Tokens processed per course | about 50 million | about 80 million | about 125 million |
+| Tokens written per course | about 0.4 to 0.5 million | about 0.6 to 0.85 million | about 0.9 to 1.3 million |
+| Tokens processed per course | about 20 to 50 million | about 30 to 80 million | about 45 to 125 million |
 | Against Full | about 40 % | about 65 % | 100 % |
 
-For a course of about ten lectures with tutorials. Full is measured (Claude, below); Lite and Standard are estimates worked out from it.
+For a course of about ten lectures with tutorials. Full is the range of two courses measured with Claude (below); Lite and Standard are estimates worked out from it.
 
-### Two whole courses, measured
+### The same course, built by Claude and by DeepSeek
 
-Both were built with this skill at the Full level, from the course page to the finished map. The numbers come from the tools' own session records.
+Vehicle Dynamics, the same nine lectures, at the Full level. The slides were downloaded from the course page eleven days apart. The numbers come from the tools' own session records.
 
 | | Claude | DeepSeek |
 |---|---|---|
 | Tool | Claude Code | DeepSeek Harness |
-| Models | coordinator **Claude Fable 5.2**, writers **Claude Opus 5.5** | **DeepSeek-V4.1-Flash** (`deepseek-flash`, high effort) for everything |
-| Course | Numerical and Statistical Methods: 10 lectures, 10 tutorial sheets | Vehicle Dynamics: 9 lectures, 4 tutorial sheets |
-| Result | 180 topics, 126 figures | 122 topics, 93 figures |
-| New input tokens | 3.9 million | 1.4 million |
-| Cached input tokens (re-reads) | 120.4 million | 235.6 million |
-| Tokens written | 1.28 million | 1.64 million |
-| **Tokens processed in all** | **125.5 million** | **238.6 million** |
+| Model | **Claude Fable 5.2** for everything | **DeepSeek-V4.1-Flash** (`deepseek-flash`, high effort) for everything |
+| Covered | 9 lectures, 3 tutorial sheets | 9 lectures, 4 tutorial sheets |
+| Result | 136 topics, 100 figures | 122 topics, 92 figures |
+| New input tokens | 4.5 million | 1.4 million |
+| Cached input tokens (re-reads) | 38.2 million | 235.6 million |
+| Tokens written | 0.92 million | 1.64 million |
+| **Tokens processed in all** | **43.6 million** | **238.6 million** |
 | Cost | covered by a subscription | **$1.91 / ¥12.71** off-peak, $3.81 / ¥25.42 at peak hours |
 
-One lecture on its own, the same one (internal combustion engines) written by each:
+One lecture on its own (internal combustion engines):
 
 | | Claude Fable 5.2 | DeepSeek-V4.1-Flash |
 |---|---|---|
@@ -233,13 +233,15 @@ One lecture on its own, the same one (internal combustion engines) written by ea
 | Tokens processed in all | 2.8 million | 13.2 million |
 | Cost | covered by a subscription | $0.13 / ¥0.87 off-peak |
 
-- The two courses differ in size and subject, and the two companies count tokens in their own way, so compare them as orders of magnitude. This says nothing about the quality of the notes.
+- Not a controlled test. The Claude run was made with the same method just before it was packaged as this skill; the DeepSeek run used the skill, covered one more tutorial sheet, and includes some writers that stopped part-way and were restarted. The two companies also count tokens in their own way. None of this says anything about the quality of the notes.
+- DeepSeek took many more, smaller steps (about 1,470 against 220), and every step reads the conversation again. That is where most of the difference in the total comes from.
+- The number varies from run to run with the same tool, too. Another Claude course, Numerical and Statistical Methods (10 lectures, 10 tutorial sheets, 180 topics, 126 figures; coordinator Claude Fable 5.2, writers Claude Opus 5.5), took 125.5 million tokens processed and 1.28 million written, because its writers worked in smaller steps and looked at every figure in a browser.
 - DeepSeek's costs are worked out from its [published prices](https://api-docs.deepseek.com/quick_start/pricing/) on 18 December 2026. Peak hours (9:00 to 12:00 and 14:00 to 18:00 Beijing time on working days) cost twice as much. The run in the table fell partly in peak hours and came to $2.35 / ¥15.65.
 - Cached re-reads are by far the largest number and the cheapest kind of token, so the total looks more alarming than the bill.
 
 ### Where the tokens go
 
-Shares of the Claude course above, weighted by price:
+Shares of the larger Claude course (Numerical and Statistical Methods), weighted by price:
 
 | Part of the work | Share |
 |---|---|

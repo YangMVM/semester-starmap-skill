@@ -98,8 +98,8 @@ On the first run in a project (no `## Project settings` section in `knowledge/_a
 |---|---|---|---|
 | In short | notes without figures, short tutorial answers | notes, a few figures per lecture, full solutions | everything: many figures, sub-topics, links across courses |
 | Writers | one at a time, cheaper model | parallel, mid model | parallel, strong model |
-| Tokens written per course | about 0.5 million | about 0.85 million | about 1.3 million |
-| Tokens processed per course | about 50 million | about 80 million | about 125 million |
+| Tokens written per course | about 0.4 to 0.5 million | about 0.6 to 0.85 million | about 0.9 to 1.3 million |
+| Tokens processed per course | about 20 to 50 million | about 30 to 80 million | about 45 to 125 million |
 | Against Full | about 40 % | about 65 % | 100 % |
 
 The estimates are for a course of about ten lectures with tutorials. Full was measured; the other two are worked out from it. Say so. `cost.md` also has a whole course measured with DeepSeek, with its price, for users who pay per token.
