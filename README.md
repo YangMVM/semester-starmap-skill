@@ -32,8 +32,9 @@ Then ask Claude for something like "set up a semester map for my courses" or "ad
 
 `semester-starmap/assets/starter/USER-GUIDE.md` is the manual for whoever studies from the finished page.
 
-## Third-party code
+## Licence
 
-The glass effects are drawn by Liquid Glass UI by Bilal Abdullah Gürşen (MIT licence), included under `semester-starmap/assets/starter/vendor/liquid-glass/` with its licence and a note of the local changes.
+MIT, see [LICENSE](LICENSE). Two parts are not covered by it:
 
-The example notes in `semester-starmap/references/examples/` were written from a university machine learning course and are included to show the format and standard.
+- **Liquid Glass UI** by Bilal Abdullah Gürşen, under `semester-starmap/assets/starter/vendor/liquid-glass/` and bundled into `semester-starmap/assets/starter/src/vendor/liquid-glass.bundle.js`. It has its own MIT licence, kept beside it with a note of the local changes.
+- **The example notes** in `semester-starmap/references/examples/`. They were written from a university machine learning course to show the format and standard. The questions they restate belong to the course, so treat them as examples to read, not as material to reuse.
