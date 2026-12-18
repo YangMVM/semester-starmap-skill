@@ -3,7 +3,7 @@
 <p align="center"><b>English</b> · <a href="README.zh-CN.md">简体中文</a></p>
 
 <p align="center">
-  A skill for AI coding agents that turns a semester of university courses into one interactive map of linked revision notes.<br>
+  A skill for AI coding agents that turns your courses, semester after semester, into one interactive map of linked revision notes.<br>
   Works with Claude Code, Codex and other agentic tools.
 </p>
 
@@ -27,6 +27,31 @@ Every idea from a lecture is one note, called a topic. Topics sit in chapters, c
 - **Navigator**: the side panel of a topic reads left to right. What to learn first, this topic, what it unlocks.
 - **Filters**: hide a course or a kind of link with a click, or drag a chip to show only that one.
 - **Search** by title or by number.
+
+### Knowledge that links up, across courses and across semesters
+
+This is the point of the map. Nothing ties it to one semester: keep adding courses term after term, and it becomes one map of everything you have studied. When a new topic rests on something you met before, an arrow leads back to it, so you see at once where you learned it and can use what you already know to understand what is new.
+
+There are three kinds of link, each drawn its own way:
+
+| Link | Drawn as | It means |
+|---|---|---|
+| **Prerequisite** | a solid arrow | understand that topic first |
+| **Applies** | a green line | this topic uses that one's result; typical between courses, and from a tutorial question to the lecture topic it tests |
+| **Similar / contrast** | a dashed line | the same idea met twice, or two ideas that are easy to confuse |
+
+What the links give you:
+
+- **Links between courses.** A probability topic in one course points at the same distribution in another; a fluids topic points at the solid-mechanics version of the same equation.
+- **A reason on every link.** Each one carries a sentence saying what is carried over, shown beside it in the side panel.
+- **Navigator.** For the selected topic: what comes before on the left, what it unlocks on the right, its chapter above and its sub-topics below.
+- **Learning path.** One button lights up the whole chain of prerequisites behind a topic, back to the foundations, and fits it on screen.
+- **Halos.** The more later topics depend on one, directly or through a chain, the wider its halo. The foundations of your whole degree stand out.
+- **Select to trace.** Click a topic and it lights up together with everything linked to it; the rest fades.
+- **Filter by kind.** Hide a kind of link, or show only one: only the prerequisites, say.
+- **Links inside the text.** A note can point at another topic in mid-sentence; click it to jump there.
+
+Links within a chapter are written with the notes. Links between chapters and between courses are added in a separate pass with the whole map in view, which is what makes them reliable.
 
 ### Atlas: every course at a glance
 
